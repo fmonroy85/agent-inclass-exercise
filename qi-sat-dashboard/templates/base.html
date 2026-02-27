@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Quality Improvement Patient SAT Dashboard - Clinical Quality Metrics">
+  <title>{% block title %}QI SAT Dashboard{% endblock %}</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+  <div class="page-container">
+    <header role="banner">
+      <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="navbar-brand">
+          <h1 class="site-title">QI SAT Dashboard</h1>
+          <p class="site-subtitle">Patient Satisfaction Quality Improvement</p>
+        </div>
+        <ul class="navbar-menu" role="menubar">
+          <li><a href="{{ url_for('get_rate') }}" role="menuitem" {% if request.endpoint == 'get_rate' %}aria-current="page"{% endif %} class="nav-link">Submit Rating</a></li>
+          <li><a href="{{ url_for('dashboard') }}" role="menuitem" {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %} class="nav-link">Dashboard</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main-content" role="main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="alerts" role="region" aria-live="polite" aria-label="Messages">
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ category }}" role="alert">
+              {{ msg }}
+              <button type="button" class="alert-close" aria-label="Close alert" onclick="this.parentElement.style.display='none';">✕</button>
+            </div>
+          {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer role="contentinfo">
+      <p>&copy; 2026 Quality Improvement Program. HIPAA Compliant.</p>
+    </footer>
+  </div>
+</body>
+</html>

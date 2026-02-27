@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - QI SAT Metrics{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+  <div class="section-header">
+    <h2>Quality Improvement Metrics</h2>
+    <p class="section-description">Patient satisfaction trends for nursing and physician communication/respect</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="metrics-summary">
+      <h3 id="summary_heading">Current Performance Summary</h3>
+      <div class="summary-cards" aria-labelledby="summary_heading">
+        <div class="summary-card">
+          <div class="metric-label">Nursing Average</div>
+          <div class="metric-value" id="nurse_avg">—</div>
+          <small class="metric-unit">(1-5 scale)</small>
+        </div>
+        <div class="summary-card">
+          <div class="metric-label">Physician Average</div>
+          <div class="metric-value" id="physician_avg">—</div>
+          <small class="metric-unit">(1-5 scale)</small>
+        </div>
+        <div class="summary-card">
+          <div class="metric-label">Total Submissions</div>
+          <div class="metric-value" id="submission_count">—</div>
+          <small class="metric-unit">rating forms</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <h3 id="chart_heading">Satisfaction Trend Over Time</h3>
+      <canvas 
+        id="scoresChart" 
+        role="img"
+        aria-labelledby="chart_heading"
+        aria-label="Line chart showing nursing and physician satisfaction scores over time"
+        width="800" 
+        height="400">
+      </canvas>
+      <div id="chart-description" class="sr-only">
+        This chart displays two trend lines: nursing staff courtesy ratings and physician communication ratings. Both are measured on a scale of 1-5, with 5 being excellent.
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-actions">
+    <button id="export-btn" class="btn btn-secondary" onclick="exportToCSV()" aria-label="Export satisfaction data to CSV file">
+      📥 Export Data (CSV)
+    </button>
+    <a href="{{ url_for('get_rate') }}" class="btn btn-primary">+ Submit New Rating</a>
+  </div>
+
+  {% if not labels %}
+  <div class="empty-state" role="status">
+    <p><strong>No data available yet.</strong> Begin submitting patient satisfaction ratings to see trends.</p>
+  </div>
+  {% endif %}
+</section>
+
+<script>
+  window.DASHBOARD_DATA = {
+    labels: {{ labels|tojson }},
+    nurse_averages: {{ nurse_averages|tojson }},
+    physician_averages: {{ physician_averages|tojson }}
+  };
+  
+  function exportToCSV() {
+    const data = window.DASHBOARD_DATA;
+    if (!data.labels || data.labels.length === 0) {
+      alert('No data available to export.');
+      return;
+    }
+    
+    let csv = 'Date,Nursing Average,Physician Average\n';
+    for (let i = 0; i < data.labels.length; i++) {
+      csv += `"${data.labels[i]}",${data.nurse_averages[i]},${data.physician_averages[i]}\n`;
+    }
+    
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `qi-sat-export-${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    window.URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+  }
+</script>
+<script src="{{ url_for('static', filename='js/chart-init.js') }}"></script>
+{% endblock %}

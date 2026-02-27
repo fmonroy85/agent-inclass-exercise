@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Rating - QI SAT Dashboard{% endblock %}
+
+{% block content %}
+<section class="form-section">
+  <div class="section-header">
+    <h2>Patient Satisfaction Rating Form</h2>
+    <p class="section-description">Please rate your experience with our clinical team. Your feedback helps us improve patient care.</p>
+  </div>
+
+  <form method="post" action="{{ url_for('post_rate') }}" class="rating-form" novalidate>
+    <fieldset>
+      <legend class="sr-only">Patient Satisfaction Ratings</legend>
+
+      <div class="form-group">
+        <label for="visit_date" class="form-label">
+          <span class="label-text">Visit Date</span>
+          <span class="required-indicator" aria-label="required">*</span>
+        </label>
+        <input 
+          id="visit_date" 
+          name="visit_date" 
+          type="date" 
+          required 
+          aria-required="true"
+          aria-describedby="visit_date_help"
+          value="{{ visit_date or '' }}"
+          class="form-input">
+        <small id="visit_date_help" class="form-help">Select the date of your hospital visit</small>
+      </div>
+
+      <div class="form-group">
+        <label for="nurse" class="form-label">
+          <span class="label-text">Nursing Staff Courtesy & Respect</span>
+          <span class="required-indicator" aria-label="required">*</span>
+        </label>
+        <div class="rating-input-group">
+          <select 
+            id="nurse" 
+            name="nurse" 
+            required 
+            aria-required="true"
+            aria-describedby="nurse_help"
+            class="form-select">
+            <option value="">-- Select rating --</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Fair</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Very Good</option>
+            <option value="5">5 - Excellent</option>
+          </select>
+          <small id="nurse_help" class="form-help">How would you rate the courtesy and respect shown by nursing staff?</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="physician" class="form-label">
+          <span class="label-text">Physician Communication & Respect</span>
+          <span class="required-indicator" aria-label="required">*</span>
+        </label>
+        <div class="rating-input-group">
+          <select 
+            id="physician" 
+            name="physician" 
+            required 
+            aria-required="true"
+            aria-describedby="physician_help"
+            class="form-select">
+            <option value="">-- Select rating --</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Fair</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Very Good</option>
+            <option value="5">5 - Excellent</option>
+          </select>
+          <small id="physician_help" class="form-help">How would you rate the communication and respect shown by your physician?</small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" aria-label="Submit satisfaction rating">Submit Rating</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" role="button">View Dashboard</a>
+      </div>
+    </fieldset>
+  </form>
+
+  <details class="info-box">
+    <summary class="info-summary">Why We Ask for Your Feedback</summary>
+    <div class="info-content">
+      <p>Patient satisfaction data is a key quality metric used by our clinical team to:</p>
+      <ul>
+        <li>Monitor and improve communication between staff and patients</li>
+        <li>Identify areas for professional development and training</li>
+        <li>Drive evidence-based improvements in care delivery</li>
+        <li>Ensure compassionate, patient-centered care</li>
+      </ul>
+      <p><strong>Your feedback is confidential and used only for quality improvement purposes.</strong></p>
+    </div>
+  </details>
+</section>
+{% endblock %}
